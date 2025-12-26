@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesas</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .mesas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .mesa-card {
+            background: #6c757d;
+            color: white;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .mesa-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .mesa-numero {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .mesa-estado {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🪑 Mesas</h1>
+
+<div class="mesas-grid">
+    {% for mesa in mesas %}
+        <div class="mesa-card"
+             onclick="location.href='/pos/mesa/{{ mesa.id }}/'">
+            <div class="mesa-numero">
+                Mesa {{ mesa.numero }}
+            </div>
+            <div class="mesa-estado">
+                Activa
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay mesas registradas</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cocina</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            margin: 0;
+            padding: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .pedidos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        /* =========================
+           TARJETA DE PEDIDO
+        ========================= */
+        .pedido {
+            background: #1e1e1e;
+            border-radius: 14px;
+            padding: 16px;
+            border-left: 8px solid #f1c40f;
+        }
+
+        /* Estado */
+        .pedido.abierto { border-left-color: #f1c40f; }
+        .pedido.cocina  { border-left-color: #e74c3c; }
+
+        /* Tipo */
+        .pedido.mesa     { box-shadow: inset 0 0 0 2px #3498db; }
+        .pedido.llevar   { box-shadow: inset 0 0 0 2px #f39c12; }
+        .pedido.delivery { box-shadow: inset 0 0 0 2px #9b59b6; }
+
+        .pedido-header {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .meta {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .hora {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        /* =========================
+           PRODUCTOS (MINIMIZABLE)
+        ========================= */
+        details {
+            margin-bottom: 14px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .items {
+            list-style: none;
+            padding: 8px 0 0 0;
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .items li {
+            margin-bottom: 6px;
+            padding-left: 6px;
+        }
+
+        /* =========================
+           BOTÓN
+        ========================= */
+        .boton {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #2ecc71;
+            color: #000;
+        }
+
+        .boton:active {
+            transform: scale(0.97);
+        }
+
+        .vacio {
+            text-align: center;
+            font-size: 20px;
+            opacity: 0.6;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🍳 Cocina</h1>
+
+{% if pedidos %}
+<div class="pedidos">
+    {% for pedido in pedidos %}
+        <div class="pedido {{ pedido.estado }} {{ pedido.tipo }}">
+
+            <!-- ENCABEZADO -->
+            <div class="pedido-header">
+                Mesa {{ pedido.mesa.numero }}
+            </div>
+
+            <!-- TIPO Y ESTADO -->
+            <div class="meta">
+                {{ pedido.tipo|upper }} · {{ pedido.estado|upper }}
+            </div>
+
+            <!-- HORAS -->
+            <div class="hora">
+                🕒 Ingreso: {{ pedido.creado|date:"H:i" }}
+                {% if pedido.hora_programada %}
+                    · ⏰ Programado: {{ pedido.hora_programada|date:"H:i" }}
+                {% endif %}
+            </div>
+
+            <!-- PRODUCTOS (MINIMIZABLE) -->
+            <details>
+                <summary>📋 Ver productos</summary>
+                <ul class="items">
+                    {% for item in pedido.pedidoitem_set.all %}
+                        <li>
+                            {{ item.producto.nombre }} × {{ item.cantidad }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </details>
+
+            <!-- BOTÓN -->
+            <form method="post" action="{% url 'restaurantes:pedido_listo' pedido.id %}">
+                {% csrf_token %}
+                <button class="boton">✔ Listo</button>
+            </form>
+
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p class="vacio">No hay pedidos en cocina</p>
+{% endif %}
+
+<!-- refresco automático -->
+<script>
+    setTimeout(function () {
+        location.reload();
+    }, 5000);
+</script>
+
+</body>
+</html>

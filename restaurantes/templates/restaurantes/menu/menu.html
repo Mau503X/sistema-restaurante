@@ -1,0 +1,10 @@
+<h1>Menú</h1>
+
+{% for categoria in categorias %}
+  <h2>{{ categoria.nombre }}</h2>
+  <ul>
+    {% for producto in categoria.producto_set.all %}
+      <li>{{ producto.nombre }} - ${{ producto.precio }}</li>
+    {% endfor %}
+  </ul>
+{% endfor %}

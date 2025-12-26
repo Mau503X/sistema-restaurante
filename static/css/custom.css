@@ -1,0 +1,127 @@
+/* =====================================
+   FONDO NEGRO TOTAL
+===================================== */
+html, body, body.login-page {
+    background-color: #000 !important;
+    height: 100%;
+}
+
+.login-page .wrapper {
+    background-color: transparent !important;
+}
+
+/* =====================================
+   LOGO LOGIN (MÁS GRANDE Y PROTAGONISTA)
+===================================== */
+.login-logo img {
+    width: 220px !important;          /* 👈 tamaño web */
+    height: 220px !important;
+    object-fit: cover;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #222, #000);
+    padding: 12px;
+    margin-bottom: 25px;
+
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+/* Animación elegante */
+@keyframes logoPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255, 69, 0, 0);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255, 69, 0, 0);
+    }
+}
+
+/* =====================================
+   CAJA LOGIN
+===================================== */
+.login-box {
+    background-color: transparent;
+    margin-top: 6vh;
+}
+
+/* =====================================
+   INPUTS USUARIO / CONTRASEÑA
+===================================== */
+
+/* Fondo gris elegante */
+.login-box .form-control {
+    background-color: #2a2a2a !important;
+    border: 1px solid #444 !important;
+    color: #fff !important;
+    height: 50px;
+    font-size: 16px;
+}
+
+/* Placeholder */
+.login-box .form-control::placeholder {
+    color: #aaa;
+}
+
+/* Foco rojo (marca / énfasis) */
+.login-box .form-control:focus {
+    background-color: #1e1e1e !important;
+    border-color: #ff4500 !important;
+    box-shadow: 0 0 0 0.15rem rgba(255, 69, 0, 0.4);
+    color: #fff;
+}
+
+/* Iconos dentro del input */
+.login-box .input-group-text {
+    background-color: #1e1e1e !important;
+    border: 1px solid #444 !important;
+    color: #ff4500;
+}
+
+/* =====================================
+   BOTÓN LOGIN (MÁS APP, MÁS TÁCTIL)
+===================================== */
+.login-box .btn-primary {
+    font-size: 18px;
+    padding: 14px 0;
+    border-radius: 10px;
+    font-weight: 600;
+    background-color: #ff4500;
+    border: none;
+}
+
+.login-box .btn-primary:hover {
+    background-color: #e03d00;
+}
+
+/* =====================================
+   TABLETS Y CELULARES
+===================================== */
+@media (max-width: 768px) {
+
+    .login-box {
+        width: 92%;
+        margin-top: 8vh;
+    }
+
+    /* Logo aún más grande en tablets */
+    .login-logo img {
+        width: 260px !important;      /* 👈 sobresale */
+        height: 260px !important;
+    }
+
+    .login-box .form-control {
+        height: 56px;
+        font-size: 18px;
+    }
+
+    .login-box .btn-primary {
+        font-size: 20px;
+        padding: 16px 0;
+    }
+}
+

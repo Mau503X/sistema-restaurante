@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Xoma Sistem</title>
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 16px;
+            color: #222;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+            position: relative;
+        }
+
+        /* ===== LOGO (AJUSTADO PROFESIONAL) ===== */
+        .logo-container {
+    display: flex;
+    justify-content: center;
+    margin: 6px 0 12px; /* menos espacio abajo */
+}
+
+.logo-img {
+    max-width: 300px;  /* 👈 tamaño ideal (ni pequeño ni exagerado) */
+    width: 100%;
+    height: auto;
+    display: none;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.45));
+    animation: fadeIn 0.6s ease;
+}
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        body.light .logo-light { display: block; }
+        body.dark  .logo-dark  { display: block; }
+
+        /* ===== BOTÓN TEMA ===== */
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 4px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .theme-toggle button {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            padding: 6px;
+            cursor: pointer;
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .theme-toggle button.active {
+            background: #222;
+            color: #fff;
+            opacity: 1;
+        }
+
+        /* ===== TARJETAS ===== */
+        .tarjetas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px;
+            flex: 1;
+            min-width: 260px;
+            box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+        }
+
+        .tarjeta h2 {
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        /* ===== TOTALES ===== */
+        .total {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 42px;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+        }
+
+        /* ===== LISTAS ===== */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.12);
+        }
+
+        li:last-child { border-bottom: none; }
+
+        .nombre {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== RANKING ===== */
+        .top-1 { color: #c9a227; font-weight: 600; }
+        .top-2 { color: #9e9e9e; font-weight: 600; }
+        .top-3 { color: #b87333; font-weight: 600; }
+
+        /* ===== DARK MODE ===== */
+        body.dark {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark .tarjeta {
+            background-color: #1e1e1e;
+            box-shadow: none;
+        }
+
+        body.dark .tarjeta h2 {
+            border-bottom-color: #333;
+        }
+
+        body.dark li {
+            border-bottom-color: #333;
+        }
+
+        body.dark .theme-toggle {
+            background: #1e1e1e;
+        }
+
+        body.dark .theme-toggle button.active {
+            background: #f4f6f8;
+            color: #111;
+        }
+
+        /* ===== TABLETS ===== */
+        @media (max-width: 900px) {
+            body { padding: 10px; }
+            .tarjetas { flex-direction: column; }
+            .total { font-size: 46px; }
+            li { font-size: 18px; }
+            .logo-img { max-width: 240px; }
+        }
+    </style>
+</head>
+
+<body class="light">
+
+<!-- BOTÓN DARK / LIGHT -->
+<div class="theme-toggle">
+    <button id="btn-light" onclick="setTema('light')">☀️</button>
+    <button id="btn-dark" onclick="setTema('dark')">🌙</button>
+</div>
+
+<div class="contenedor">
+
+    <!-- LOGO -->
+    <div class="logo-container">
+        <img src="{% static 'img/xoma_logo_light.png' %}" class="logo-img logo-light" alt="Xoma Sistem">
+        <img src="{% static 'img/xoma_logo_dark.png' %}"  class="logo-img logo-dark"  alt="Xoma Sistem">
+    </div>
+
+    <!-- TOTALES -->
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h2>💰 Ventas del día</h2>
+            <div class="total">$ {{ total_ventas|floatformat:2 }}</div>
+        </div>
+
+        <div class="tarjeta">
+            <h2>💵 Propinas</h2>
+            <div class="total">$ {{ total_propinas|floatformat:2 }}</div>
+        </div>
+    </div>
+
+    <!-- RANKINGS -->
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h2>🍽️ Productos más vendidos</h2>
+            <ul>
+                {% for p in productos %}
+                <li class="{% if forloop.counter == 1 %}top-1{% elif forloop.counter == 2 %}top-2{% elif forloop.counter == 3 %}top-3{% endif %}">
+                    <span class="nombre">⭐ {{ p.producto__nombre }}</span>
+                    <span>{{ p.total }}</span>
+                </li>
+                {% empty %}
+                <li>No hay ventas aún</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="tarjeta">
+            <h2>👨‍🍳 Meseros con más ventas</h2>
+            <ul>
+                {% for m in meseros %}
+                <li class="{% if forloop.counter == 1 %}top-1{% elif forloop.counter == 2 %}top-2{% elif forloop.counter == 3 %}top-3{% endif %}">
+                    <span class="nombre">🏆 {{ m.pedido__mesero__username }}</span>
+                    <span>{{ m.total }}</span>
+                </li>
+                {% empty %}
+                <li>No hay ventas aún</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function setTema(modo) {
+    const body = document.body;
+    const btnLight = document.getElementById("btn-light");
+    const btnDark = document.getElementById("btn-dark");
+
+    body.classList.remove("light", "dark");
+    body.classList.add(modo);
+
+    btnLight.classList.toggle("active", modo === "light");
+    btnDark.classList.toggle("active", modo === "dark");
+}
+
+setTema("light");
+</script>
+
+</body>
+</html>
+
